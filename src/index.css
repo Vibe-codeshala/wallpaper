@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@300;400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Default Base (Amber Dark) */
+  --bg-color: #080705;
+  --card-bg: #12110f;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.4);
+  --accent-primary: #fbbf24;
+  --accent-glow: rgba(251, 191, 36, 0.15);
+  --day-empty: rgba(255, 255, 255, 0.05);
+  --day-filled: #000000;
+  --transition-speed: 0.6s;
+}
+
+:root.light {
+  --bg-color: #fdfbf7;
+  --card-bg: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: rgba(0, 0, 0, 0.5);
+  --day-empty: rgba(0, 0, 0, 0.05);
+  --day-filled: #e5e5e5;
+}
+
+/* Theme Overrides - Full Color Shift */
+:root[data-theme="emerald"] { 
+  --accent-primary: #10b981; 
+  --bg-color: #050806;
+  --accent-glow: rgba(16, 185, 129, 0.15);
+}
+:root.light[data-theme="emerald"] { --bg-color: #f7fdfa; }
+
+:root[data-theme="rose"] { 
+  --accent-primary: #f43f5e; 
+  --bg-color: #080506;
+  --accent-glow: rgba(244, 63, 94, 0.15);
+}
+:root.light[data-theme="rose"] { --bg-color: #fdf7f8; }
+
+:root[data-theme="azure"] { 
+  --accent-primary: #0ea5e9; 
+  --bg-color: #050708;
+  --accent-glow: rgba(14, 165, 233, 0.15);
+}
+:root.light[data-theme="azure"] { --bg-color: #f7f9fd; }
+
+:root[data-theme="violet"] { 
+  --accent-primary: #8b5cf6; 
+  --bg-color: #070508;
+  --accent-glow: rgba(139, 92, 246, 0.15);
+}
+:root.light[data-theme="violet"] { --bg-color: #f9f7fd; }
+
+:root[data-theme="slate"] { 
+  --accent-primary: #94a3b8; 
+  --bg-color: #070708;
+  --accent-glow: rgba(148, 163, 184, 0.15);
+}
+:root.light[data-theme="slate"] { --bg-color: #f8f8f9; }
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Rotary Knob Styling */
+.knob {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  box-shadow: 
+    4px 4px 12px rgba(0,0,0,0.3),
+    -2px -2px 6px rgba(255,255,255,0.05),
+    inset 1px 1px 2px rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.light .knob {
+  box-shadow: 
+    4px 4px 10px rgba(0,0,0,0.1),
+    -2px -2px 6px rgba(255,255,255,0.8),
+    inset 1px 1px 2px rgba(255,255,255,0.5);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.knob::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent-primary);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--accent-primary);
+  transition: transform 0.4s ease;
+}
+
+.knob:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    6px 6px 16px rgba(0,0,0,0.4),
+    -2px -2px 6px rgba(255,255,255,0.05);
+}
+
+.light .knob:hover {
+  box-shadow: 
+    6px 6px 14px rgba(0,0,0,0.15),
+    -2px -2px 6px rgba(255,255,255,0.8);
+}
+
+.knob-active {
+  transform: rotate(45deg);
+}
+
+/* Atmospheric background glow */
+.bg-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: all var(--transition-speed) ease;
+  z-index: -1;
+}
+
+.bg-glow {
+  background: 
+    radial-gradient(circle at 50% 50%, var(--accent-glow) 0%, transparent 70%),
+    radial-gradient(circle at 20% 20%, rgba(0,0,0,0.2) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(0,0,0,0.2) 0%, transparent 40%);
+}
+
+.light .bg-glow {
+  background: 
+    radial-gradient(circle at 50% 50%, var(--accent-glow) 0%, transparent 70%),
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.8) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.8) 0%, transparent 40%);
+}
